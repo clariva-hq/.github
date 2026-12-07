@@ -82,8 +82,9 @@ Repos with a mobile app also follow [MOBILE.md](MOBILE.md): no magic numbers in 
 screen size on iOS and Android, accessibility basics. Each app repo links MOBILE.md from its `AGENTS.md`.
 
 ### 9. Design: SOLID principles
-All code follows the SOLID principles (adopted 2026-12-05). They keep code easy to change, test and reuse across
-brands.
+Long-lived application code (apps, services, shared packages and libraries) follows the SOLID principles (adopted
+2026-12-05). They keep code easy to change, test and reuse across brands. Simple scripts, one-off migrations,
+config and docs are out of scope.
 
 | Principle | In practice |
 |---|---|
@@ -96,7 +97,6 @@ brands.
 Apply them with judgement:
 - In Python and TypeScript, small focused modules and functions, injected dependencies and typed protocols or
   interfaces count. Don't add class hierarchies or interfaces with one implementation only to "look SOLID".
-- A simple script or a one-off migration doesn't need the same structure as long-lived app code.
 - Each repo says how SOLID maps to its architecture in its `AGENTS.md` (for example: Clean Architecture layers on
   iOS; API routes, services and an injected container in the backend; a shared client package for app and website).
 - The Claude review (rule 4) checks for SOLID problems, and the PR checklist asks for it.
@@ -120,3 +120,8 @@ Repos with no code (like this one) need rules 1–5, with gitleaks as the only C
 
 ## Changing these rules
 Open a PR here. Say what changes and why, and which repos need updating.
+
+Existing repos adopt a new or changed rule on their **next feature branch** (see the top of this file), and the PR
+that adds it lists those repos. For rule 9 that means: the repo's `AGENTS.md` says how SOLID maps to its
+architecture, its Claude review prompt checks for SOLID, and its own PR template (if it has one) carries the SOLID
+checklist item.
