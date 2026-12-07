@@ -81,6 +81,26 @@ Use the current release, pinned in pre-commit and CI, and kept current by Depend
 Repos with a mobile app also follow [MOBILE.md](MOBILE.md): no magic numbers in UI code, Dynamic Type, every
 screen size on iOS and Android, accessibility basics. Each app repo links MOBILE.md from its `AGENTS.md`.
 
+### 9. Design: SOLID principles
+Long-lived application code (apps, services, shared packages and libraries) follows the SOLID principles (adopted
+2026-12-05). They keep code easy to change, test and reuse across brands. Simple scripts, one-off migrations,
+config and docs are out of scope.
+
+| Principle | In practice |
+|---|---|
+| **S**ingle responsibility | A module, class or function has one reason to change. Keep I/O, business rules and UI apart. |
+| **O**pen/closed | Add behaviour by adding code (a new implementation, a config entry, a brand setting), not by growing `if`/`switch` chains in existing code. |
+| **L**iskov substitution | Any implementation of an interface can replace another without surprises: same inputs, same errors, same guarantees (e.g. a fake LLM or client in tests). |
+| **I**nterface segregation | Small, focused interfaces. Callers depend only on what they use. |
+| **D**ependency inversion | Code depends on abstractions (protocols, interfaces, injected clients and containers), not on concrete services, so they can be swapped and faked in tests. |
+
+Apply them with judgement:
+- In Python and TypeScript, small focused modules and functions, injected dependencies and typed protocols or
+  interfaces count. Don't add class hierarchies or interfaces with one implementation only to "look SOLID".
+- Each repo says how SOLID maps to its architecture in its `AGENTS.md` (for example: Clean Architecture layers on
+  iOS; API routes, services and an injected container in the backend; a shared client package for app and website).
+- The Claude review (rule 4) checks for SOLID problems, and the PR checklist asks for it.
+
 ## Who changes what
 - **Files in a repo** (workflows, configs, templates, docs) change through a PR, like any code.
 - **GitHub settings** are changed by an org owner: rulesets, default branch, app installs, secrets and repo visibility.
@@ -94,8 +114,14 @@ screen size on iOS and Android, accessibility basics. Each app repo links MOBILE
 - [ ] A README with setup, test and lint commands
 - [ ] The ruleset's required checks match the CI job names
 - [ ] Mobile apps: `AGENTS.md` links [MOBILE.md](MOBILE.md)
+- [ ] `AGENTS.md` says how SOLID applies to the repo (rule 9), and the Claude review prompt checks for it
 
 Repos with no code (like this one) need rules 1–5, with gitleaks as the only CI check.
 
 ## Changing these rules
 Open a PR here. Say what changes and why, and which repos need updating.
+
+Existing repos adopt a new or changed rule on their **next feature branch** (see the top of this file), and the PR
+that adds it lists those repos. For rule 9 that means: the repo's `AGENTS.md` says how SOLID maps to its
+architecture, its Claude review prompt checks for SOLID, and its own PR template (if it has one) carries the SOLID
+checklist item.
