@@ -102,22 +102,24 @@ Apply them with judgement:
 - The Claude review (rule 4) checks for SOLID problems, and the PR checklist asks for it.
 
 ### 10. No deprecated dependencies; live paths are checked
-Adopted 2026-12-13, after OpenAI shut down the gpt-5 models on 2026-12-11 and every answer in the Gita app and the
-blog chat failed for two days without an alert. OpenAI had announced it in June; we picked one of those models in
-November without checking.
+Adopted 2026-12-13, after a model shutdown announced months ahead took a live product down and no alert fired.
 
-- **Check before you use or keep anything external:** an AI model, an API or API version, an SDK or library, a
-  GitHub Action, a base image, a runtime (Node, Python, iOS/Android API level), a cloud service. Read the
-  provider's deprecations or end-of-life page first. If it is deprecated or has an announced shutdown or end-of-life
-  date, **don't use it**: pick the replacement the provider names, or another current option.
+Applies to anything external: an AI model, an API or API version, an SDK or library, a GitHub Action, a base image, a
+runtime (Node, Python, iOS/Android API level), a cloud service. Check the provider's deprecations or end-of-life page.
+
+- **Choosing something (new, or a version change):** it must not be deprecated, and its announced shutdown or
+  end-of-life date, if any, must be at least 12 months away. Otherwise pick the replacement the provider names, or
+  another current option. (A runtime or image with a published end of life two years out is fine.)
+- **Something already in use:** replace it once it is deprecated or its shutdown is less than 6 months away, and in
+  any case before that date. A change that touches it is the time to check; the scheduled checks below catch the rest.
 - **Write the check down** where the choice lives (the config or env file, or the decision log): what was checked,
-  where, and when, plus any shutdown date already known. The PR checklist asks for it.
+  where, when, and any shutdown date already known.
 - **Every live path that depends on a third party is tested end to end on a schedule**, not only by health checks:
-  a scheduled workflow does one real request (for example one real chat question a day) and fails loudly. A health
-  check sees our server; only a real request sees the key, the model, the budget and the data.
+  a scheduled workflow sends one real request (for example one real chat question a day) and fails loudly. A
+  health check sees our server; only a real request sees the key, the model, the budget and the data.
 - **Failures of an external dependency are reported** to the error tracker, not only logged.
-- Tracking announced deprecations automatically (an inventory of dependencies, a weekly check, reminders before
-  shutdown dates) is planned: pdf-rag-agent BACKLOG 24.
+- Automatic tracking of announced deprecations (an inventory, a regular check, reminders ahead of shutdown dates)
+  is planned in each repo's backlog.
 
 ## Who changes what
 - **Files in a repo** (workflows, configs, templates, docs) change through a PR, like any code.
