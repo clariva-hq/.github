@@ -101,6 +101,24 @@ Apply them with judgement:
   iOS; API routes, services and an injected container in the backend; a shared client package for app and website).
 - The Claude review (rule 4) checks for SOLID problems, and the PR checklist asks for it.
 
+### 10. No deprecated dependencies; live paths are checked
+Adopted 2026-12-13, after OpenAI shut down the gpt-5 models on 2026-12-11 and every answer in the Gita app and the
+blog chat failed for two days without an alert. OpenAI had announced it in June; we picked one of those models in
+November without checking.
+
+- **Check before you use or keep anything external:** an AI model, an API or API version, an SDK or library, a
+  GitHub Action, a base image, a runtime (Node, Python, iOS/Android API level), a cloud service. Read the
+  provider's deprecations or end-of-life page first. If it is deprecated or has an announced shutdown or end-of-life
+  date, **don't use it**: pick the replacement the provider names, or another current option.
+- **Write the check down** where the choice lives (the config or env file, or the decision log): what was checked,
+  where, and when, plus any shutdown date already known. The PR checklist asks for it.
+- **Every live path that depends on a third party is tested end to end on a schedule**, not only by health checks:
+  a scheduled workflow does one real request (for example one real chat question a day) and fails loudly. A health
+  check sees our server; only a real request sees the key, the model, the budget and the data.
+- **Failures of an external dependency are reported** to the error tracker, not only logged.
+- Tracking announced deprecations automatically (an inventory of dependencies, a weekly check, reminders before
+  shutdown dates) is planned: pdf-rag-agent BACKLOG 24.
+
 ## Who changes what
 - **Files in a repo** (workflows, configs, templates, docs) change through a PR, like any code.
 - **GitHub settings** are changed by an org owner: rulesets, default branch, app installs, secrets and repo visibility.
@@ -115,6 +133,8 @@ Apply them with judgement:
 - [ ] The ruleset's required checks match the CI job names
 - [ ] Mobile apps: `AGENTS.md` links [MOBILE.md](MOBILE.md)
 - [ ] `AGENTS.md` says how SOLID applies to the repo (rule 9), and the Claude review prompt checks for it
+- [ ] Every external model, API, SDK and service checked against its deprecations page, with the check written down;
+      a scheduled end-to-end check for each live path that depends on a third party (rule 10)
 
 Repos with no code (like this one) need rules 1–5, with gitleaks as the only CI check.
 
