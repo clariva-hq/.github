@@ -1,6 +1,6 @@
-# clariva-hq/.github
+# teapotintelligence/.github
 
-Organisation-wide files for clariva-hq.
+Organisation-wide files for Teapot Intelligence (GitHub org `teapotintelligence`).
 
 | File | What |
 |---|---|

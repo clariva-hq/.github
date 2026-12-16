@@ -1,4 +1,4 @@
-<!-- Default template for clariva-hq repos that have no template of their own (see STANDARDS.md, rule 1). -->
+<!-- Default template for teapotintelligence repos that have no template of their own (see STANDARDS.md, rule 1). -->
 ## Summary
 <!-- What does this PR change, and why? One or two sentences a reviewer can read first. -->
 
@@ -38,9 +38,9 @@
 - [ ] Tests added or updated for changed code
 - [ ] Every external dependency this PR adds, changes or touches (model, API, SDK, Action, image, runtime) is not
       deprecated, has no shutdown within 12 months (6 for one already in use), and the check is written down
-      ([STANDARDS.md](https://github.com/clariva-hq/.github/blob/main/STANDARDS.md#10-no-deprecated-dependencies-live-paths-are-checked), rule 10), or N/A
+      ([STANDARDS.md](https://github.com/teapotintelligence/.github/blob/main/STANDARDS.md#10-no-deprecated-dependencies-live-paths-are-checked), rule 10), or N/A
 - [ ] A new live path that depends on a third party has a scheduled real-request check and reports failures to the
       error tracker (rule 10), or N/A
-- [ ] The design follows SOLID ([STANDARDS.md](https://github.com/clariva-hq/.github/blob/main/STANDARDS.md#9-design-solid-principles), rule 9), or N/A: docs, config or a script
+- [ ] The design follows SOLID ([STANDARDS.md](https://github.com/teapotintelligence/.github/blob/main/STANDARDS.md#9-design-solid-principles), rule 9), or N/A: docs, config or a script
 - [ ] Docs updated if behaviour or setup changed
 - [ ] CI is green and the Claude review has been read

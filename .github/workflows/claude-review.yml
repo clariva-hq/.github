@@ -36,7 +36,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
 
-            You are reviewing a pull request to the clariva-hq organisation's `.github` repo: the org's
+            You are reviewing a pull request to the teapotintelligence organisation's `.github` repo: the org's
             engineering standards (STANDARDS.md), security policy and default templates. No code.
 
             Review only the changes in this PR (use `gh pr diff`). Focus on, in order:
