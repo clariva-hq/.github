@@ -1,6 +1,6 @@
-# Mobile app rules (clariva-hq)
+# Mobile app rules (Teapot Intelligence)
 
-Every mobile app in clariva-hq follows these rules, whatever the stack (React Native/Expo, SwiftUI, Kotlin).
+Every mobile app in teapotintelligence follows these rules, whatever the stack (React Native/Expo, SwiftUI, Kotlin).
 They come from the owner's reviews of real screens. When a review finds a new problem worth a rule, add it here
 through a PR, so every app and every future agent picks it up. Adopted 2026-11-24.
 

@@ -1,6 +1,13 @@
-# Engineering standards (clariva-hq)
+# Engineering standards (Teapot Intelligence)
 
-These rules apply to **every repository in the clariva-hq organisation**, new and existing. Adopted 2026-11-18.
+These rules apply to **every repository in the teapotintelligence organisation**, new and existing. Adopted 2026-11-18.
+
+> **Company rename (2026-12-16).** The company was renamed from **Clariva** to **Teapot Intelligence**, and this GitHub
+> org from `clariva-hq` to `teapotintelligence` (GitHub redirects the old repo URLs). Docs and links were updated in
+> every repo. **The old name stays on purpose** where a live system depends on it: server paths (`/opt/clariva`),
+> Docker names, cron files, bundle IDs, an HTTP header, npm package names, a CI runner label. Each repo lists its kept
+> names in its main agent doc (`AGENTS.md`, `PLAN.md` or `handoff/PROJECT_STATE.md`). Dated logs and decision records
+> keep the name that was true at the time. A "Clariva" anywhere else was missed: rename it on your next branch.
 
 - A new repo isn't ready until it meets all of them.
 - An existing repo that is missing one gets it on its next feature branch.
@@ -42,7 +49,7 @@ repo is the fallback for repos that don't have their own.
   - never on draft or bot PRs.
 - **Setup:** the Claude GitHub App is installed on the repo, and the `CLAUDE_CODE_OAUTH_TOKEN` org secret is available to it.
   The repo also needs the `claude-review` label, which GitHub doesn't create on its own:
-  `gh label create claude-review -R clariva-hq/<repo> --color 25076d --description "Re-run the Claude review"`.
+  `gh label create claude-review -R teapotintelligence/<repo> --color 25076d --description "Re-run the Claude review"`.
 - A human still reviews and merges. Claude's review is advice, not an approval.
 
 ### 5. CI/CD
